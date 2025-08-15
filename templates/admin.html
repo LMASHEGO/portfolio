@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Admin - Manage Projects</h2>
+    <form method="POST" action="{{ url_for('admin') }}">
+        <input type="hidden" name="action" value="{% if editing_project %}edit{% else %}add{% endif %}">
+        {% if editing_project %}
+            <input type="hidden" name="id" value="{{ editing_project[0] }}">
+        {% endif %}
+        <input type="text" name="title" placeholder="Project Title" value="{{ editing_project[1] if editing_project else '' }}" required>
+        <textarea name="description" placeholder="Project Description" required>{{ editing_project[2] if editing_project else '' }}</textarea>
+        <input type="url" name="link" placeholder="Project Link (optional)" value="{{ editing_project[3] if editing_project else '' }}">
+        <button type="submit">{{ 'Update Project' if editing_project else 'Add Project' }}</button>
+        {% if editing_project %}
+            <a href="{{ url_for('admin') }}" class="btn">Cancel</a>
+        {% endif %}
+    </form>
+    <ul>
+        {% for project in projects %}
+            <li>
+                <span>{{ project[1] }}: {{ project[2] }}</span>
+                <a href="{{ url_for('edit', project_id=project[0]) }}" class="btn btn-edit">Edit</a>
+                <form method="POST" action="{{ url_for('admin') }}" style="display:inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="{{ project[0] }}">
+                    <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

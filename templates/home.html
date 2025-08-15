@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Lawrence Mashego's Portfolio</h1>
+    <p>Welcome to my portfolio! I'm a Computer Science enthusiast specializing in AI and cybersecurity.</p>
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+        {% for project in projects %}
+            <div class="project-card">
+                <h3>{{ project[1] }}</h3>
+                <p>{{ project[2] }}</p>
+                {% if project[3] %}
+                    <a href="{{ project[3] }}" target="_blank">View Project</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('projects') }}" class="btn">View All Projects</a>
+{% endblock %}
